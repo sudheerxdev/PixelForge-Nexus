@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pixelforge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pixelforge_nexus
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - pixelforge_pgdata:/var/lib/postgresql/data
+
+volumes:
+  pixelforge_pgdata:
